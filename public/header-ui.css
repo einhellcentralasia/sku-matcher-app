@@ -77,3 +77,13 @@ html[data-theme="dark"] .logo-dark{ display:block; }
 
 /* Never let iOS Safari inflate text (it did in the wide model suggestion list). */
 html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+
+/* ---------- Bulb ripple (theme switch wave, see public/theme-ripple.js) ----------
+   The default cross-fade is off; the new theme is revealed by a growing circle and
+   one thin ring rides its edge. Ring colour = the page's text token. */
+::view-transition-old(root), ::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
+.theme-ripple-ring{
+  position:fixed; z-index:2147483647; pointer-events:none; box-sizing:border-box;
+  border-radius:50%; border:2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  transform:translate(-50%, -50%);
+}

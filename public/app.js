@@ -369,8 +369,14 @@ function init() {
     });
   }
 
+  // The theme each click asks for: a fast second click toggles from this, not
+  // from the page (which may still be mid-wave), so the last click wins.
+  let wantedTheme = currentTheme;
   els.themeToggle.addEventListener("click", () => {
-    setTheme(currentTheme === "dark" ? "light" : "dark");
+    const next = wantedTheme === "dark" ? "light" : "dark";
+    wantedTheme = next;
+    // The new theme spreads from the bulb like a drop on water (theme-ripple.js).
+    window.rippleThemeSwitch(els.themeToggle, () => setTheme(next));
   });
 
   els.fileInput.addEventListener("change", () => {
